@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زيادة المتابعين - ديمو الواجهة الجديدة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* المتغيرات (الألوان والمسافات) لتسهيل التعديل */
+        :root {
+            --primary-green: #00D26A;
+            --dark-green: #00B85C;
+            --bg-color: #FAFCFB;
+            --text-main: #1A1A1A;
+            --text-muted: #636E72;
+            --white: #FFFFFF;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-lg: 0 15px 30px rgba(0, 210, 106, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- خلفية الأيقونات المتحركة --- */
+        #social-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none; /* عشان متبوظش الكليك على العناصر */
+            overflow: hidden;
+        }
+
+        .bg-icon {
+            position: absolute;
+            color: var(--primary-green);
+            opacity: 0.05; /* شفافية خفيفة جداً لعدم التشتيت */
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% { opacity: 0.05; }
+            90% { opacity: 0.05; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- الهيدر التجريبي (محاكاة للموقع الأصلي) --- */
+        header {
+            position: relative;
+            z-index: 10;
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .logo i {
+            color: #FF4757; /* لون القلب الأحمر */
+            font-size: 2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .balance-badge {
+            background: #F1F2F6;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- قسم الهيرو --- */
+        .hero {
+            position: relative;
+            z-index: 10;
+            min-height: calc(100vh - 80px); /* خصم ارتفاع الهيدر */
+            display: flex;
+            align-items: center;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 4rem;
+        }
+
+        /* المحتوى النصي */
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        /* أنيميشن دخول العناصر (Fade In Up) */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.5s; }
+        .delay-4 { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .cta-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 210, 106, 0.3);
+        }
+
+        /* حاوية الصورة */
+        .hero-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+            /* أنيميشن الطفو المستمر */
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- التجاوب مع الشاشات (Responsive) --- */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.5rem; }
+            .hero-container { gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .header-actions { display: none; } /* إخفاء الرصيد في الموبايل للتبسيط */
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 3rem;
+                margin-top: 2rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .hero-desc { font-size: 1rem; padding: 0 10px; }
+            
+            .hero-image-wrapper img {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="social-background"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-heart"></i>
+            زيادة المتابعين
+        </div>
+        <div class="header-actions">
+            <a href="#" class="cta-btn" style="padding: 8px 20px; font-size: 1rem; box-shadow: none;">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            
+            <div class="hero-content">
+                <h1 class="hero-title fade-in-element delay-1">زيادة المتابعين</h1>
+                <h2 class="hero-subtitle fade-in-element delay-2">أفضل وأرخص موقع لشراء المتابعين</h2>
+                <p class="hero-desc fade-in-element delay-3">
+                    أهلاً بك في عالم الشهرة، لدينا مجموعة واسعة من خدمات زيادة المتابعين والتفاعل بشكل سريع. متجرنا يعتبر الأسهل والأسرع في خدمات السوشيال ميديا على جميع المنصات. ابدأ الآن وضاعف أرقامك!
+                </p>
+                <div class="fade-in-element delay-4">
+                    <a href="#" class="cta-btn">
+                        <i class="fa-solid fa-rocket"></i>
+                        شاهد الخدمات
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper fade-in-element delay-2">
+                <img src="img-bg_files/homepage_section_2.png" alt="زيادة المتابعين" id="main-hero-image">
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgContainer = document.getElementById('social-background');
+            const icons = [
+                'fa-facebook', 'fa-instagram', 'fa-twitter', 'fa-tiktok', 
+                'fa-snapchat', 'fa-youtube', 'fa-telegram', 'fa-whatsapp'
+            ];
+
+            const iconCount = 25; // عدد الأيقونات في الخلفية
+
+            for (let i = 0; i < iconCount; i++) {
+                const iconElement = document.createElement('i');
+                // اختيار أيقونة عشوائية
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                iconElement.className = `fa-brands ${randomIcon} bg-icon`;
+
+                // خصائص عشوائية (الحجم، الموضع الأفقي، مدة الأنيميشن، وتأخير البداية)
+                const size = Math.random() * 3 + 1; // من 1 إلى 4 rem
+                const leftPos = Math.random() * 100; // 0% إلى 100%
+                const duration = Math.random() * 20 + 15; // 15 إلى 35 ثانية
+                const delay = Math.random() * 10; // تأخير عشوائي
+
+                iconElement.style.fontSize = `${size}rem`;
+                iconElement.style.left = `${leftPos}vw`;
+                iconElement.style.animationDuration = `${duration}s`;
+                iconElement.style.animationDelay = `-${delay}s`; // بالسالب عشان يبدأ فورا من أماكن مختلفة
+
+                bgContainer.appendChild(iconElement);
+            }
+        });
+    </script>
+</body>
+</html>
